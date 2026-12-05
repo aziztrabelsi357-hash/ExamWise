@@ -1,0 +1,706 @@
+
+/* =========================================
+   EXAMWISE - SETTINGS PAGE
+   Warm Orange & Pastel Design
+========================================= */
+
+.settings-intro {
+    background: linear-gradient(120deg, #FFF0E5, #FFE5D5);
+    border-radius: 22px;
+    padding: 32px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.settings-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #FFFFFF;
+    color: #F27E45;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.settings-intro h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #39312D;
+    margin-bottom: 9px;
+}
+
+.settings-intro h2 span {
+    color: #F27E45;
+}
+
+.settings-intro p {
+    color: #93877F;
+    font-size: 13px;
+    max-width: 530px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.settings-intro-icon {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F27E45;
+    font-size: 45px;
+    transform: rotate(8deg);
+}
+
+
+/* =========================================
+   SETTINGS LAYOUT
+========================================= */
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.settings-navigation {
+    background: #FFFFFF;
+    border: 1px solid #F3E8DF;
+    border-radius: 17px;
+    padding: 12px;
+    position: sticky;
+    top: 20px;
+}
+
+.settings-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 10px;
+    color: #93877F;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    transition: all 0.25s ease;
+}
+
+.settings-nav-link i {
+    font-size: 15px;
+}
+
+.settings-nav-link:hover {
+    background: #FFF8F3;
+    color: #F27E45;
+}
+
+.settings-nav-link.active {
+    background: #FFF0E5;
+    color: #F27E45;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   SETTINGS CARDS
+========================================= */
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-card {
+    background: #FFFFFF;
+    border: 1px solid #F3E8DF;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(70, 45, 30, 0.035);
+    scroll-margin-top: 20px;
+}
+
+.settings-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 23px;
+}
+
+.settings-heading-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.orange-icon {
+    background: #FFF0E5;
+    color: #F27E45;
+}
+
+.mint-icon {
+    background: #E7F7EF;
+    color: #53A981;
+}
+
+.yellow-icon {
+    background: #FFF5D9;
+    color: #C79A37;
+}
+
+.purple-icon {
+    background: #F0ECFF;
+    color: #8E7BD4;
+}
+
+.blue-icon {
+    background: #EAF0FF;
+    color: #6689D8;
+}
+
+.red-icon {
+    background: #FFF0EF;
+    color: #E27670;
+}
+
+.settings-card-heading h4 {
+    color: #39312D;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.settings-card-heading p {
+    color: #A99B91;
+    font-size: 10px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   PROFILE PREVIEW
+========================================= */
+
+.profile-preview {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: #FFFAF6;
+    border: 1px solid #F7EEE7;
+    border-radius: 13px;
+    margin-bottom: 23px;
+}
+
+.profile-large-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #FFB58A, #FF965E);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.profile-preview h5 {
+    color: #39312D;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.profile-preview p {
+    color: #93877F;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.profile-member-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #F27E45;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+.settings-label {
+    display: block;
+    color: #514740;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.settings-input {
+    border: 1px solid #F0E5DC;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 11px;
+    color: #514740;
+    background-color: #FFFCFA;
+    box-shadow: none;
+}
+
+.settings-input:focus {
+    border-color: #FFB58A;
+    box-shadow: 0 0 0 3px rgba(255, 150, 94, 0.1);
+    background-color: #FFFFFF;
+}
+
+.settings-help {
+    display: block;
+    color: #A99B91;
+    font-size: 9px;
+    margin-top: 7px;
+}
+
+.settings-form-group {
+    margin-bottom: 20px;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.settings-save-btn {
+    border: none;
+    background: #FF965E;
+    color: #FFFFFF;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.settings-save-btn i {
+    margin-right: 5px;
+}
+
+.settings-save-btn:hover {
+    background: #F27E45;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   TIMER DURATIONS
+========================================= */
+
+.duration-input {
+    position: relative;
+}
+
+.duration-input input {
+    padding-right: 45px;
+}
+
+.duration-input span {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #A99B91;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   THEME OPTIONS
+========================================= */
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.theme-option {
+    width: 155px;
+    padding: 11px;
+    border: 1px solid #F0E5DC;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.theme-option:hover {
+    border-color: #FFB58A;
+}
+
+.theme-option.selected {
+    border: 2px solid #FF965E;
+    background: #FFFAF6;
+}
+
+.theme-option input {
+    display: none;
+}
+
+.theme-option > span {
+    display: block;
+    text-align: center;
+    color: #514740;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.theme-preview {
+    height: 83px;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.light-preview {
+    background: #FFF9F4;
+    border: 1px solid #F3E8DF;
+}
+
+.dark-preview {
+    background: #302B2A;
+    border: 1px solid #514740;
+}
+
+.preview-top {
+    height: 12px;
+    border-radius: 4px;
+    margin-bottom: 9px;
+}
+
+.light-preview .preview-top {
+    background: #FFB58A;
+}
+
+.dark-preview .preview-top {
+    background: #F27E45;
+}
+
+.preview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.preview-content span {
+    display: block;
+    height: 7px;
+    border-radius: 4px;
+}
+
+.light-preview .preview-content span {
+    background: #F0E5DC;
+}
+
+.dark-preview .preview-content span {
+    background: #625653;
+}
+
+.preview-content span:last-child {
+    width: 60%;
+}
+
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.notification-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #F7F0EA;
+}
+
+.notification-setting:last-of-type {
+    border-bottom: none;
+}
+
+.notification-setting h6 {
+    color: #514740;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.notification-setting p {
+    color: #A99B91;
+    font-size: 10px;
+    margin-bottom: 0;
+}
+
+.notification-setting .form-check {
+    margin: 0;
+    padding-left: 0;
+}
+
+.notification-setting .form-check-input {
+    float: none;
+    margin: 0;
+    width: 36px;
+    height: 19px;
+    cursor: pointer;
+    border-color: #DDD1C7;
+    box-shadow: none;
+}
+
+.notification-setting .form-check-input:checked {
+    background-color: #FF965E;
+    border-color: #FF965E;
+}
+
+
+/* =========================================
+   DATA MANAGEMENT
+========================================= */
+
+.danger-settings {
+    border-color: #F8E4E2;
+}
+
+.data-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #FFF6F5;
+    border: 1px solid #FBE8E6;
+    margin-bottom: 18px;
+}
+
+.data-warning > i {
+    color: #E27670;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.data-warning h6 {
+    color: #B95D58;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.data-warning p {
+    color: #A9827F;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.reset-data-btn {
+    border: 1px solid #E9B9B5;
+    background: #FFFFFF;
+    color: #D36B65;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.reset-data-btn i {
+    margin-right: 5px;
+}
+
+.reset-data-btn:hover {
+    background: #FFF0EF;
+    border-color: #D36B65;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .settings-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .settings-intro {
+        padding: 25px;
+    }
+
+    .settings-intro h2 {
+        font-size: 23px;
+    }
+
+    .settings-intro-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 34px;
+    }
+
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-navigation {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .settings-nav-link {
+        flex: 1 1 140px;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-intro {
+        padding: 20px;
+    }
+
+    .settings-intro-icon {
+        display: none;
+    }
+
+    .settings-card {
+        padding: 17px;
+    }
+
+    .settings-card-heading {
+        gap: 10px;
+    }
+
+    .settings-heading-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .theme-options {
+        gap: 10px;
+    }
+
+    .theme-option {
+        width: calc(50% - 5px);
+    }
+
+    .settings-actions {
+        justify-content: stretch;
+    }
+
+    .settings-save-btn {
+        width: 100%;
+    }
+
+    .settings-navigation {
+        padding: 8px;
+    }
+
+    .settings-nav-link {
+        flex: 1 1 100%;
+    }
+}
+
+
+/* =========================================
+   SETTINGS - DYNAMIC ELEMENTS
+========================================= */
+
+.settings-help {
+    font-size: 11px;
+}
+
+.profile-preview p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.settings-input.is-invalid {
+    border-color: #E66B5B;
+}
+
+.settings-card .invalid-feedback {
+    font-size: 11px;
+}
+
+.settings-card .invalid-feedback:empty {
+    display: none !important;
+}
+
+#timerSettingsError {
+    margin-top: 14px;
+}
+
+.data-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.data-summary span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #FFF6F1;
+    border: 1px solid #F7E3D6;
+    font-size: 12px;
+    color: #786E67;
+}
+
+.data-summary i {
+    color: #F27E45;
+}
+
+/* Keep the theme radios reachable with the keyboard */
+.theme-option {
+    position: relative;
+}
+
+.theme-option input {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.theme-option:has(input:focus-visible) {
+    outline: 3px solid rgba(255, 150, 94, 0.45);
+    outline-offset: 2px;
+}

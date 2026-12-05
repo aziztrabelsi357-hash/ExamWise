@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | ExamWise</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+
+    <!-- Applies the saved theme before the page is painted -->
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="appSidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">📚 Exam<span>Wise</span></a>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="exams.html" class="sidebar-link">
+                <i class="bi bi-journal-bookmark"></i>
+                <span>My Exams</span>
+            </a>
+
+            <a href="planner.html" class="sidebar-link">
+                <i class="bi bi-calendar-week"></i>
+                <span>Revision Planner</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link">
+                <i class="bi bi-patch-question"></i>
+                <span>Quizzes</span>
+            </a>
+
+            <a href="progress.html" class="sidebar-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="timer.html" class="sidebar-link">
+                <i class="bi bi-stopwatch"></i>
+                <span>Study Timer</span>
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav" aria-label="Preferences">
+
+            <a href="settings.html" class="sidebar-link active" aria-current="page">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="login.html" class="sidebar-link logout-link" data-logout>
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">💡</div>
+            <h6>Stay focused!</h6>
+            <p>Small steps every day lead to big results.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-title">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle
+                        aria-controls="appSidebar" aria-expanded="false" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <p class="topbar-date">PERSONALIZE</p>
+                    <h5>Settings</h5>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="dropdown notification-dropdown">
+                    <button class="notification-icon" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="d-none" id="notificationDot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu" id="notificationMenu"></div>
+                </div>
+
+                <a href="settings.html" class="topbar-profile" title="Profile settings">
+                    <div class="user-avatar">?</div>
+
+                    <div class="user-info">
+                        <h6 class="user-name">Student</h6>
+                        <small>Student</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- INTRO -->
+            <section class="settings-intro">
+                <div>
+                    <span class="settings-badge">
+                        <i class="bi bi-sliders"></i>
+                        PERSONALIZATION
+                    </span>
+
+                    <h2>Make ExamWise <span>Yours!</span> ⚙️</h2>
+
+                    <p>
+                        Manage your profile, customize your study preferences,
+                        and personalize your learning experience.
+                    </p>
+                </div>
+
+                <div class="settings-intro-icon">
+                    <i class="bi bi-gear-wide-connected"></i>
+                </div>
+            </section>
+
+
+            <div class="settings-layout">
+
+                <!-- SETTINGS NAVIGATION -->
+                <div class="settings-navigation">
+                    <a href="#profileSettings" class="settings-nav-link active">
+                        <i class="bi bi-person"></i>
+                        Profile
+                    </a>
+
+                    <a href="#studySettings" class="settings-nav-link">
+                        <i class="bi bi-book"></i>
+                        Study Preferences
+                    </a>
+
+                    <a href="#timerSettings" class="settings-nav-link">
+                        <i class="bi bi-stopwatch"></i>
+                        Timer Settings
+                    </a>
+
+                    <a href="#appearanceSettings" class="settings-nav-link">
+                        <i class="bi bi-palette"></i>
+                        Appearance
+                    </a>
+
+                    <a href="#notificationSettings" class="settings-nav-link">
+                        <i class="bi bi-bell"></i>
+                        Notifications
+                    </a>
+
+                    <a href="#dataSettings" class="settings-nav-link">
+                        <i class="bi bi-database"></i>
+                        Data Management
+                    </a>
+                </div>
+
+
+                <!-- SETTINGS CONTENT -->
+                <div class="settings-content">
+
+
+                    <!-- PROFILE SETTINGS -->
+                    <section class="settings-card" id="profileSettings">
+
+                        <div class="settings-card-heading">
+                            <div class="settings-heading-icon orange-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div>
+                                <h4>Profile Information</h4>
+                                <p>Manage your personal account details.</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-preview">
+                            <div class="profile-large-avatar user-avatar-large" id="profileAvatar">?</div>
+
+                            <div>
+                                <h5 id="profileName">Student</h5>
+                                <p id="profileEmailText">Student Account</p>
+                                <span class="profile-member-badge">
+                                    <i class="bi bi-mortarboard"></i>
+                                    ExamWise Student
+                                </span>
+                            </div>
+                        </div>
+
+                        <form id="profileSettingsForm" novalidate>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label for="settingsName" class="settings-label">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control settings-input"
+                                        id="settingsName"
+                                        maxlength="50"
+                                        autocomplete="name"
+                                        required
+                                    >
+                                    <div class="invalid-feedback" id="settingsNameError"></div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="settingsEmail" class="settings-label">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        class="form-control settings-input"
+                                        id="settingsEmail"
+                                        autocomplete="email"
+                                        required
+                                    >
+                                    <div class="invalid-feedback" id="settingsEmailError"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="settings-actions">
+                                <button type="submit" class="settings-save-btn">
+                                    <i class="bi bi-check2"></i>
+                                    Save Changes
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </section>
+
+
+                    <!-- STUDY PREFERENCES -->
+                    <section class="settings-card" id="studySettings">
+
+                        <div class="settings-card-heading">
+                            <div class="settings-heading-icon mint-icon">
+                                <i class="bi bi-book"></i>
+                            </div>
+
+                            <div>
+                                <h4>Study Preferences</h4>
+                                <p>Set your daily revision goals.</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="dailyStudyHours" class="settings-label">
+                                Daily Available Study Hours
+                            </label>
+
+                            <select id="dailyStudyHours" class="form-select settings-input">
+                                <option value="1">1 hour per day</option>
+                                <option value="2">2 hours per day</option>
+                                <option value="3" selected>3 hours per day</option>
+                                <option value="4">4 hours per day</option>
+                                <option value="5">5 hours per day</option>
+                                <option value="6">6 hours per day</option>
+                                <option value="7">7 hours per day</option>
+                                <option value="8">8 hours per day</option>
+                            </select>
+
+                            <small class="settings-help">
+                                Used as your daily goal on the dashboard, planner and timer, and as the default for new study plans.
+                            </small>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="preferredStudyTime" class="settings-label">
+                                Preferred Study Time
+                            </label>
+
+                            <select id="preferredStudyTime" class="form-select settings-input">
+                                <option value="morning">Morning</option>
+                                <option value="afternoon" selected>Afternoon</option>
+                                <option value="evening">Evening</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+
+                            <small class="settings-help">
+                                Generated revision sessions start at this time of day.
+                            </small>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button type="button" class="settings-save-btn" id="saveStudySettings">
+                                <i class="bi bi-check2"></i>
+                                Save Preferences
+                            </button>
+                        </div>
+
+                    </section>
+
+
+                    <!-- TIMER SETTINGS -->
+                    <section class="settings-card" id="timerSettings">
+
+                        <div class="settings-card-heading">
+                            <div class="settings-heading-icon yellow-icon">
+                                <i class="bi bi-stopwatch"></i>
+                            </div>
+
+                            <div>
+                                <h4>Pomodoro Timer</h4>
+                                <p>Customize your focus and break durations.</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label for="focusDuration" class="settings-label">
+                                    Focus Duration
+                                </label>
+
+                                <div class="duration-input">
+                                    <input
+                                        type="number"
+                                        class="form-control settings-input"
+                                        id="focusDuration" required
+                                        value="25"
+                                        min="1"
+                                        max="120"
+                                    >
+                                    <span>min</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="shortBreakDuration" class="settings-label">
+                                    Short Break
+                                </label>
+
+                                <div class="duration-input">
+                                    <input
+                                        type="number"
+                                        class="form-control settings-input"
+                                        id="shortBreakDuration" required
+                                        value="5"
+                                        min="1"
+                                        max="60"
+                                    >
+                                    <span>min</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="longBreakDuration" class="settings-label">
+                                    Long Break
+                                </label>
+
+                                <div class="duration-input">
+                                    <input
+                                        type="number"
+                                        class="form-control settings-input"
+                                        id="longBreakDuration" required
+                                        value="15"
+                                        min="1"
+                                        max="60"
+                                    >
+                                    <span>min</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="invalid-feedback d-block" id="timerSettingsError" role="alert"></div>
+
+                        <div class="settings-actions">
+                            <button type="button" class="settings-save-btn" id="saveTimerSettings">
+                                <i class="bi bi-check2"></i>
+                                Save Timer Settings
+                            </button>
+                        </div>
+
+                    </section>
+
+
+                    <!-- APPEARANCE SETTINGS -->
+                    <section class="settings-card" id="appearanceSettings">
+
+                        <div class="settings-card-heading">
+                            <div class="settings-heading-icon purple-icon">
+                                <i class="bi bi-palette"></i>
+                            </div>
+
+                            <div>
+                                <h4>Appearance</h4>
+                                <p>Choose how ExamWise looks on your screen.</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-label" id="themeLabel">Choose Theme</label>
+                            <small class="settings-help mb-3">The theme is applied instantly and saved automatically.</small>
+
+                            <div class="theme-options" role="radiogroup" aria-labelledby="themeLabel">
+
+                                <label class="theme-option selected" data-theme-option="light">
+                                    <input
+                                        type="radio"
+                                        name="theme"
+                                        value="light"
+                                        checked
+                                    >
+
+                                    <div class="theme-preview light-preview">
+                                        <div class="preview-top"></div>
+                                        <div class="preview-content">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                    <span>Light Mode ☀️</span>
+                                </label>
+
+
+                                <label class="theme-option" data-theme-option="dark">
+                                    <input
+                                        type="radio"
+                                        name="theme"
+                                        value="dark"
+                                    >
+
+                                    <div class="theme-preview dark-preview">
+                                        <div class="preview-top"></div>
+                                        <div class="preview-content">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                    <span>Dark Mode 🌙</span>
+                                </label>
+
+                            </div>
+                        </div>
+
+                    </section>
+
+
+                    <!-- NOTIFICATION SETTINGS -->
+                    <section class="settings-card" id="notificationSettings">
+
+                        <div class="settings-card-heading">
+                            <div class="settings-heading-icon blue-icon">
+                                <i class="bi bi-bell"></i>
+                            </div>
+
+                            <div>
+                                <h4>Notifications</h4>
+                                <p>Choose which reminders you want to receive.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="notification-setting">
+                            <div>
+                                <h6>Exam Reminders</h6>
+                                <p>Get reminders about upcoming exams.</p>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="examNotifications"
+                                    checked
+                                >
+                            </div>
+                        </div>
+
+
+                        <div class="notification-setting">
+                            <div>
+                                <h6>Revision Reminders</h6>
+                                <p>Receive reminders about planned study sessions.</p>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="revisionNotifications"
+                                    checked
+                                >
+                            </div>
+                        </div>
+
+
+                        <div class="notification-setting">
+                            <div>
+                                <h6>Study Goals</h6>
+                                <p>Get updates about your daily study goals.</p>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="goalNotifications"
+                                    checked
+                                >
+                            </div>
+                        </div>
+
+
+                        <div class="settings-actions">
+                            <button type="button" class="settings-save-btn" id="saveNotificationSettings">
+                                <i class="bi bi-check2"></i>
+                                Save Notifications
+                            </button>
+                        </div>
+
+                    </section>
+
+
+                    <!-- DATA MANAGEMENT -->
+                    <section class="settings-card danger-settings" id="dataSettings">
+
+                        <div class="settings-card-heading">
+                            <div class="settings-heading-icon red-icon">
+                                <i class="bi bi-database"></i>
+                            </div>
+
+                            <div>
+                                <h4>Data Management</h4>
+                                <p>Manage your locally stored application data.</p>
+                            </div>
+                        </div>
+
+                        <div class="data-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+
+                            <div>
+                                <h6>Reset Application Data</h6>
+
+                                <p>
+                                    This action will permanently delete your saved
+                                    exams, revision plans, quiz history, and study sessions.
+                                    Your account and preferences are kept, and other
+                                    users' data is never affected. This cannot be undone.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="data-summary" id="dataSummary"></div>
+
+                        <button type="button" class="reset-data-btn" id="resetDataBtn">
+                            <i class="bi bi-trash3"></i>
+                            Reset All Data
+                        </button>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            Made with ❤️ for better learning | ExamWise © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ExamWise JavaScript -->
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+
+</body>
+</html>

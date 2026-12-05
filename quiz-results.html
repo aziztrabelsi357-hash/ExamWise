@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results | ExamWise</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/quiz-results.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+
+    <!-- Applies the saved theme before the page is painted -->
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="appSidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">📚 Exam<span>Wise</span></a>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="exams.html" class="sidebar-link">
+                <i class="bi bi-journal-bookmark"></i>
+                <span>My Exams</span>
+            </a>
+
+            <a href="planner.html" class="sidebar-link">
+                <i class="bi bi-calendar-week"></i>
+                <span>Revision Planner</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link active" aria-current="page">
+                <i class="bi bi-patch-question"></i>
+                <span>Quizzes</span>
+            </a>
+
+            <a href="progress.html" class="sidebar-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="timer.html" class="sidebar-link">
+                <i class="bi bi-stopwatch"></i>
+                <span>Study Timer</span>
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav" aria-label="Preferences">
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="login.html" class="sidebar-link logout-link" data-logout>
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">💡</div>
+            <h6>Stay focused!</h6>
+            <p>Small steps every day lead to big results.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-title">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle
+                        aria-controls="appSidebar" aria-expanded="false" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <p class="topbar-date">REVIEW YOUR PERFORMANCE</p>
+                    <h5>Quiz Results</h5>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="dropdown notification-dropdown">
+                    <button class="notification-icon" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="d-none" id="notificationDot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu" id="notificationMenu"></div>
+                </div>
+
+                <a href="settings.html" class="topbar-profile" title="Profile settings">
+                    <div class="user-avatar">?</div>
+
+                    <div class="user-info">
+                        <h6 class="user-name">Student</h6>
+                        <small>Student</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- NOT FOUND STATE -->
+            <section class="result-hero d-none" id="resultNotFound">
+                <div class="result-icon"><i class="bi bi-search"></i></div>
+                <h1>No result to show</h1>
+                <p>We couldn't find this quiz result. Complete a quiz and your detailed results will appear here.</p>
+                <a href="quiz.html" class="result-primary-btn"><i class="bi bi-patch-question"></i> Browse quizzes</a>
+            </section>
+
+            <div id="resultContent" class="d-none">
+
+                <!-- RESULT HERO -->
+                <section class="result-hero">
+
+                    <div class="result-icon" id="resultIcon">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
+
+                    <span class="result-badge" id="resultBadge">Quiz Completed</span>
+
+                    <h1 id="resultTitle">Great Job! 🎉</h1>
+
+                    <p id="resultSubtitle">Here is a summary of your performance.</p>
+
+                    <div class="result-score" id="resultScoreRing">
+                        <h2><span id="resultPercent">0</span><span>%</span></h2>
+                        <p>Your Score</p>
+                    </div>
+
+                    <div class="result-message">
+                        <i class="bi bi-stars"></i>
+                        <span id="resultMessage">Keep practicing!</span>
+                    </div>
+
+                </section>
+
+
+                <!-- RESULT STATISTICS -->
+                <section class="result-stats">
+
+                    <div class="row g-3">
+
+                        <div class="col-6 col-xl-3">
+                            <div class="result-stat-card">
+                                <div class="result-stat-icon result-mint">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h3 id="resultCorrect">0</h3>
+                                    <p>Correct Answers</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <div class="result-stat-card">
+                                <div class="result-stat-icon result-red">
+                                    <i class="bi bi-x-circle"></i>
+                                </div>
+                                <div>
+                                    <h3 id="resultIncorrect">0</h3>
+                                    <p>Incorrect Answers</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <div class="result-stat-card">
+                                <div class="result-stat-icon result-blue">
+                                    <i class="bi bi-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 id="resultTime">00:00</h3>
+                                    <p>Time Spent</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <div class="result-stat-card">
+                                <div class="result-stat-icon result-orange">
+                                    <i class="bi bi-question-circle"></i>
+                                </div>
+                                <div>
+                                    <h3 id="resultTotal">0</h3>
+                                    <p>Total Questions</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUIZ INFORMATION -->
+                <section class="result-information">
+
+                    <div class="result-section-heading">
+                        <div>
+                            <h2>Quiz Information</h2>
+                            <p>Details about your completed quiz.</p>
+                        </div>
+                    </div>
+
+                    <div class="result-info-card">
+
+                        <div class="result-info-item">
+                            <span>Subject</span>
+                            <strong id="infoSubject">—</strong>
+                        </div>
+
+                        <div class="result-info-item">
+                            <span>Quiz Name</span>
+                            <strong id="infoQuiz">—</strong>
+                        </div>
+
+                        <div class="result-info-item">
+                            <span>Difficulty</span>
+                            <strong class="result-difficulty" id="infoDifficulty">—</strong>
+                        </div>
+
+                        <div class="result-info-item">
+                            <span>Date Completed</span>
+                            <strong id="infoDate">—</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ANSWER REVIEW -->
+                <section class="answer-review">
+
+                    <div class="result-section-heading review-heading">
+                        <div>
+                            <h2>Answer Review</h2>
+                            <p>Check your answers and learn from your mistakes.</p>
+                        </div>
+
+                        <div class="review-filters" role="group" aria-label="Filter answers">
+                            <button type="button" class="review-filter active" data-review="all" aria-pressed="true">All</button>
+                            <button type="button" class="review-filter" data-review="incorrect" aria-pressed="false">Incorrect only</button>
+                        </div>
+                    </div>
+
+                    <div id="answerReviewList"></div>
+
+                </section>
+
+
+                <!-- RESULT ACTIONS -->
+                <section class="result-actions">
+
+                    <a href="quiz.html" class="result-secondary-btn">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Quizzes
+                    </a>
+
+                    <a href="dashboard.html" class="result-secondary-btn">
+                        <i class="bi bi-grid"></i>
+                        Go to Dashboard
+                    </a>
+
+                    <a href="quiz.html" class="result-primary-btn" id="retryQuizBtn">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Retry This Quiz
+                    </a>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <footer class="dashboard-footer">
+            Made with ❤️ for better learning | ExamWise © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ExamWise JavaScript -->
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script src="js/questionBank.js"></script>
+<script src="js/quiz-results.js"></script>
+
+</body>
+</html>

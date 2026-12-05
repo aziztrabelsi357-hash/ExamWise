@@ -1,0 +1,851 @@
+
+/* =========================================
+   EXAMWISE - STUDY TIMER
+   Warm Orange & Pastel Design
+========================================= */
+
+.timer-intro {
+    background: linear-gradient(120deg, #FFF0E5, #FFE5D5);
+    border-radius: 22px;
+    padding: 32px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+.timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #FFFFFF;
+    color: #F27E45;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.timer-intro-text h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #39312D;
+    margin-bottom: 9px;
+}
+
+.timer-intro-text h2 span {
+    color: #F27E45;
+}
+
+.timer-intro-text p {
+    color: #93877F;
+    font-size: 13px;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.timer-intro-icon {
+    width: 105px;
+    height: 105px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F27E45;
+    font-size: 48px;
+    transform: rotate(8deg);
+}
+
+
+/* =========================================
+   MAIN TIMER GRID
+========================================= */
+
+.timer-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.9fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.timer-card,
+.pomodoro-guide-card,
+.today-focus-card {
+    background: #FFFFFF;
+    border: 1px solid #F3E8DF;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(70, 45, 30, 0.035);
+}
+
+
+/* =========================================
+   TIMER CARD HEADER
+========================================= */
+
+.timer-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.timer-card-heading h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #39312D;
+    margin-bottom: 5px;
+}
+
+.timer-card-heading p {
+    font-size: 12px;
+    color: #93877F;
+    margin-bottom: 0;
+}
+
+.timer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 30px;
+    background: #EAF8F0;
+    color: #3B9C70;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #55BE88;
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   TIMER MODES
+========================================= */
+
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    background: #FFF8F3;
+    padding: 6px;
+    border-radius: 13px;
+    max-width: 410px;
+    margin: 0 auto;
+}
+
+.timer-mode {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 11px 10px;
+    border-radius: 9px;
+    color: #93877F;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.timer-mode i {
+    margin-right: 4px;
+}
+
+.timer-mode:hover {
+    color: #F27E45;
+}
+
+.timer-mode.active {
+    background: #FFFFFF;
+    color: #F27E45;
+    box-shadow: 0 3px 10px rgba(80, 50, 30, 0.07);
+}
+
+
+/* =========================================
+   CIRCULAR TIMER
+========================================= */
+
+.timer-circle-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0 25px;
+}
+
+.timer-circle {
+    width: 245px;
+    height: 245px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #FF965E 0deg,
+        #FFB58A 270deg,
+        #FFF0E5 270deg,
+        #FFF0E5 360deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.timer-circle::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.timer-circle-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.timer-label {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    font-weight: 600;
+    color: #A99B91;
+}
+
+.timer-circle-content h1 {
+    font-size: 49px;
+    font-weight: 700;
+    color: #39312D;
+    margin: 7px 0;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-mode-label {
+    color: #F27E45;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   TIMER CONTROLS
+========================================= */
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 27px;
+}
+
+.timer-controls button {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 19px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.timer-controls button i {
+    margin-right: 5px;
+    font-size: 14px;
+}
+
+.timer-start-btn {
+    background: #FF965E;
+    color: #FFFFFF;
+    min-width: 105px;
+    box-shadow: 0 5px 12px rgba(255, 150, 94, 0.22);
+}
+
+.timer-start-btn:hover {
+    background: #F27E45;
+    transform: translateY(-2px);
+}
+
+.timer-pause-btn {
+    background: #FFF0E5;
+    color: #E9824C;
+}
+
+.timer-pause-btn:hover {
+    background: #FFE3D2;
+}
+
+.timer-reset-btn {
+    background: #F7F5F3;
+    color: #93877F;
+}
+
+.timer-reset-btn:hover {
+    background: #EEE9E5;
+}
+
+
+/* =========================================
+   SUBJECT SELECTOR
+========================================= */
+
+.timer-subject {
+    border-top: 1px solid #F3E8DF;
+    padding-top: 21px;
+}
+
+.timer-subject label {
+    display: block;
+    color: #514740;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.timer-subject label i {
+    color: #F27E45;
+    margin-right: 5px;
+}
+
+.timer-subject .form-select {
+    border: 1px solid #F0E5DC;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12px;
+    color: #514740;
+    box-shadow: none;
+    background-color: #FFFCFA;
+}
+
+.timer-subject .form-select:focus {
+    border-color: #FFB58A;
+    box-shadow: 0 0 0 3px rgba(255, 150, 94, 0.1);
+}
+
+
+/* =========================================
+   SESSION PROGRESS
+========================================= */
+
+.timer-session-progress {
+    margin-top: 22px;
+}
+
+.session-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #514740;
+    margin-bottom: 12px;
+}
+
+.session-progress-heading span:last-child {
+    color: #F27E45;
+}
+
+.session-dots {
+    display: flex;
+    gap: 9px;
+}
+
+.session-dot {
+    flex: 1;
+    height: 7px;
+    border-radius: 20px;
+    background: #F3E8DF;
+}
+
+.session-dot.active {
+    background: #FF965E;
+}
+
+
+/* =========================================
+   SIDE COLUMN
+========================================= */
+
+.timer-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* =========================================
+   POMODORO GUIDE
+========================================= */
+
+.guide-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.guide-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #FFF0E5;
+    color: #F27E45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.guide-heading h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #39312D;
+    margin-bottom: 3px;
+}
+
+.guide-heading p {
+    font-size: 10px;
+    color: #A99B91;
+    margin-bottom: 0;
+}
+
+.guide-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.guide-number {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.orange-number {
+    background: #FFF0E5;
+    color: #F27E45;
+}
+
+.mint-number {
+    background: #E7F7EF;
+    color: #53A981;
+}
+
+.yellow-number {
+    background: #FFF5D9;
+    color: #C79A37;
+}
+
+.guide-step h6 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #514740;
+    margin: 2px 0 5px;
+}
+
+.guide-step p {
+    font-size: 10px;
+    color: #A99B91;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.guide-tip {
+    background: #FFF8E9;
+    border-radius: 11px;
+    padding: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 5px;
+}
+
+.guide-tip i {
+    color: #E6AC43;
+    font-size: 15px;
+}
+
+.guide-tip p {
+    color: #987B46;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   TODAY'S FOCUS
+========================================= */
+
+.today-focus-card h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #39312D;
+    margin-bottom: 20px;
+}
+
+.focus-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.focus-stat-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.focus-orange {
+    background: #FFF0E5;
+    color: #F27E45;
+}
+
+.focus-mint {
+    background: #E7F7EF;
+    color: #53A981;
+}
+
+.focus-stat h6 {
+    color: #514740;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.focus-stat span {
+    color: #A99B91;
+    font-size: 10px;
+}
+
+.daily-focus-progress {
+    border-top: 1px solid #F3E8DF;
+    padding-top: 16px;
+    margin-top: 5px;
+}
+
+.daily-focus-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 10px;
+    color: #93877F;
+}
+
+.daily-focus-heading strong {
+    color: #F27E45;
+}
+
+.daily-focus-progress .progress {
+    height: 8px;
+    border-radius: 20px;
+    background: #F5EEE8;
+}
+
+.daily-focus-progress .progress-bar {
+    background: linear-gradient(90deg, #FFB58A, #FF965E);
+    border-radius: 20px;
+}
+
+
+/* =========================================
+   RECENT SESSIONS
+========================================= */
+
+.recent-timer-sessions {
+    background: #FFFFFF;
+    border: 1px solid #F3E8DF;
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(70, 45, 30, 0.035);
+}
+
+.timer-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.timer-section-heading h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #39312D;
+    margin-bottom: 5px;
+}
+
+.timer-section-heading p {
+    font-size: 11px;
+    color: #A99B91;
+    margin-bottom: 0;
+}
+
+.recent-session-date {
+    background: #FFF5EF;
+    color: #F27E45;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.recent-session-date i {
+    margin-right: 5px;
+}
+
+.recent-session-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F7F0EA;
+}
+
+.recent-session-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.recent-session-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.session-icon-orange {
+    background: #FFF0E5;
+    color: #F27E45;
+}
+
+.session-icon-mint {
+    background: #E7F7EF;
+    color: #53A981;
+}
+
+.recent-session-info {
+    flex: 1;
+}
+
+.recent-session-info h6 {
+    font-size: 12px;
+    font-weight: 700;
+    color: #514740;
+    margin-bottom: 4px;
+}
+
+.recent-session-info span {
+    color: #A99B91;
+    font-size: 10px;
+}
+
+.recent-session-duration {
+    text-align: right;
+}
+
+.recent-session-duration strong {
+    display: block;
+    color: #39312D;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.recent-session-duration span {
+    color: #53A981;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .timer-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timer-side-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 768px) {
+    .timer-intro {
+        padding: 25px;
+    }
+
+    .timer-intro-text h2 {
+        font-size: 23px;
+    }
+
+    .timer-intro-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 34px;
+    }
+
+    .timer-side-column {
+        grid-template-columns: 1fr;
+    }
+
+    .timer-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-intro {
+        padding: 20px;
+    }
+
+    .timer-intro-icon {
+        display: none;
+    }
+
+    .timer-card-heading {
+        flex-direction: column;
+    }
+
+    .timer-modes {
+        gap: 4px;
+    }
+
+    .timer-mode {
+        padding: 10px 5px;
+        font-size: 10px;
+    }
+
+    .timer-mode i {
+        display: block;
+        margin: 0 0 4px;
+    }
+
+    .timer-circle {
+        width: 215px;
+        height: 215px;
+    }
+
+    .timer-circle::before {
+        width: 193px;
+        height: 193px;
+    }
+
+    .timer-circle-content h1 {
+        font-size: 42px;
+    }
+
+    .timer-controls {
+        flex-wrap: wrap;
+    }
+
+    .timer-controls button {
+        padding: 11px 13px;
+    }
+
+    .recent-timer-sessions {
+        padding: 18px;
+    }
+
+    .timer-section-heading {
+        align-items: flex-start;
+    }
+
+    .recent-session-item {
+        gap: 9px;
+    }
+}
+
+
+/* =========================================
+   TIMER - LIVE STATES
+========================================= */
+
+.timer-status.is-running .status-dot {
+    animation: statusPulse 1.4s ease-in-out infinite;
+}
+
+.timer-status.is-paused {
+    background: #FFF5D9;
+    color: #C28A21;
+}
+
+.timer-status.is-paused .status-dot {
+    background: #E8B94F;
+}
+
+.timer-status[data-mode="long"]:not(.is-paused) {
+    background: #EDF2FF;
+    color: #5E82D6;
+}
+
+.timer-status[data-mode="long"]:not(.is-paused) .status-dot {
+    background: #7E9FEA;
+}
+
+@keyframes statusPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(85, 190, 136, 0.5); }
+    50%      { box-shadow: 0 0 0 6px rgba(85, 190, 136, 0); }
+}
+
+.timer-circle {
+    transition: background 0.3s linear;
+}
+
+.timer-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.timer-start-btn:disabled:hover {
+    background: #FF965E;
+}
+
+.session-dot.current {
+    background: #FFD3B8;
+}
+
+.timer-subject-help {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #A99B91;
+}
+
+.timer-subject .form-select:disabled {
+    background-color: #FBF7F4;
+    color: #93877F;
+}

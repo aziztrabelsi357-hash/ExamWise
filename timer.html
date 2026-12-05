@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Timer | ExamWise</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/timer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+
+    <!-- Applies the saved theme before the page is painted -->
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="appSidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">📚 Exam<span>Wise</span></a>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="exams.html" class="sidebar-link">
+                <i class="bi bi-journal-bookmark"></i>
+                <span>My Exams</span>
+            </a>
+
+            <a href="planner.html" class="sidebar-link">
+                <i class="bi bi-calendar-week"></i>
+                <span>Revision Planner</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link">
+                <i class="bi bi-patch-question"></i>
+                <span>Quizzes</span>
+            </a>
+
+            <a href="progress.html" class="sidebar-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="timer.html" class="sidebar-link active" aria-current="page">
+                <i class="bi bi-stopwatch"></i>
+                <span>Study Timer</span>
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav" aria-label="Preferences">
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="login.html" class="sidebar-link logout-link" data-logout>
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">💡</div>
+            <h6>Stay focused!</h6>
+            <p>Small steps every day lead to big results.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-title">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle
+                        aria-controls="appSidebar" aria-expanded="false" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <p class="topbar-date">STAY FOCUSED</p>
+                    <h5>Study Timer</h5>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="dropdown notification-dropdown">
+                    <button class="notification-icon" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="d-none" id="notificationDot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu" id="notificationMenu"></div>
+                </div>
+
+                <a href="settings.html" class="topbar-profile" title="Profile settings">
+                    <div class="user-avatar">?</div>
+
+                    <div class="user-info">
+                        <h6 class="user-name">Student</h6>
+                        <small>Student</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- INTRO -->
+            <section class="timer-intro">
+                <div class="timer-intro-text">
+                    <span class="timer-badge">
+                        <i class="bi bi-stopwatch"></i> POMODORO TECHNIQUE
+                    </span>
+
+                    <h2>Time to <span>Focus!</span> 🍅</h2>
+
+                    <p>
+                        Take control of your study time. Focus on one task,
+                        take regular breaks, and achieve more every day.
+                    </p>
+                </div>
+
+                <div class="timer-intro-icon">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </section>
+
+
+            <!-- TIMER SECTION -->
+            <section class="timer-main-grid">
+
+                <!-- MAIN TIMER CARD -->
+                <div class="timer-card">
+
+                    <div class="timer-card-heading">
+                        <div>
+                            <h4>Focus Session</h4>
+                            <p>Your personal productivity space</p>
+                        </div>
+
+                        <span class="timer-status" id="timerStatus">
+                            <span class="status-dot"></span>
+                            <span id="timerStatusText">Ready to focus</span>
+                        </span>
+                    </div>
+
+
+                    <!-- TIMER MODES -->
+                    <div class="timer-modes" role="tablist" aria-label="Timer mode">
+                        <button type="button" class="timer-mode active" id="focusModeBtn" data-mode="focus" role="tab" aria-selected="true">
+                            <i class="bi bi-lightning-charge"></i>
+                            Focus
+                        </button>
+
+                        <button type="button" class="timer-mode" id="shortBreakBtn" data-mode="short" role="tab" aria-selected="false">
+                            <i class="bi bi-cup-hot"></i>
+                            Short Break
+                        </button>
+
+                        <button type="button" class="timer-mode" id="longBreakBtn" data-mode="long" role="tab" aria-selected="false">
+                            <i class="bi bi-moon-stars"></i>
+                            Long Break
+                        </button>
+                    </div>
+
+
+                    <!-- CIRCULAR TIMER -->
+                    <div class="timer-circle-wrapper">
+                        <div class="timer-circle" id="timerCircle">
+
+                            <div class="timer-circle-content">
+                                <span class="timer-label">TIME REMAINING</span>
+
+                                <h1 id="timerDisplay" aria-live="off">25:00</h1>
+
+                                <span class="timer-mode-label" id="timerModeLabel">
+                                    Focus Time
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- TIMER CONTROLS -->
+                    <div class="timer-controls">
+
+                        <button type="button" class="timer-start-btn" id="startTimerBtn">
+                            <i class="bi bi-play-fill"></i>
+                            <span>Start</span>
+                        </button>
+
+                        <button type="button" class="timer-pause-btn" id="pauseTimerBtn" disabled>
+                            <i class="bi bi-pause-fill"></i>
+                            Pause
+                        </button>
+
+                        <button type="button" class="timer-reset-btn" id="resetTimerBtn">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </button>
+
+                    </div>
+
+
+                    <!-- SUBJECT SELECTOR -->
+                    <div class="timer-subject">
+                        <label for="timerSubject">
+                            <i class="bi bi-book"></i>
+                            What are you studying?
+                        </label>
+
+                        <select id="timerSubject" class="form-select" aria-describedby="timerSubjectHelp">
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Algorithm">Algorithm</option>
+                            <option value="Computer Architecture">Computer Architecture</option>
+                        </select>
+                        <small class="timer-subject-help" id="timerSubjectHelp">Completed focus sessions are saved under this subject.</small>
+                    </div>
+
+
+                    <!-- SESSION PROGRESS -->
+                    <div class="timer-session-progress">
+                        <div class="session-progress-heading">
+                            <span>Pomodoro Progress</span>
+                            <span id="sessionCount">Session 1 of 4</span>
+                        </div>
+
+                        <div class="session-dots" id="timerProgress">
+                            <span class="session-dot active"></span>
+                            <span class="session-dot"></span>
+                            <span class="session-dot"></span>
+                            <span class="session-dot"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- POMODORO GUIDE -->
+                <div class="timer-side-column">
+
+                    <div class="pomodoro-guide-card">
+                        <div class="guide-heading">
+                            <div class="guide-icon">
+                                <i class="bi bi-lightbulb"></i>
+                            </div>
+
+                            <div>
+                                <h5>How it works</h5>
+                                <p>The Pomodoro Technique</p>
+                            </div>
+                        </div>
+
+                        <div class="guide-step">
+                            <div class="guide-number orange-number">01</div>
+
+                            <div>
+                                <h6 id="guideFocus">Focus for 25 minutes</h6>
+                                <p>Give your full attention to one subject.</p>
+                            </div>
+                        </div>
+
+                        <div class="guide-step">
+                            <div class="guide-number mint-number">02</div>
+
+                            <div>
+                                <h6 id="guideShort">Take a 5-minute break</h6>
+                                <p>Relax, stretch, and refresh your mind.</p>
+                            </div>
+                        </div>
+
+                        <div class="guide-step">
+                            <div class="guide-number yellow-number">03</div>
+
+                            <div>
+                                <h6>Repeat the cycle</h6>
+                                <p id="guideLong">After four sessions, enjoy a 15-minute break.</p>
+                            </div>
+                        </div>
+
+                        <div class="guide-tip">
+                            <i class="bi bi-stars"></i>
+                            <p>Small focused steps lead to big achievements!</p>
+                        </div>
+                    </div>
+
+
+                    <!-- TODAY'S FOCUS -->
+                    <div class="today-focus-card">
+                        <h5>Today's Focus 🎯</h5>
+
+                        <div class="focus-stat">
+                            <div class="focus-stat-icon focus-orange">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+
+                            <div>
+                                <h6 id="todayFocusCount">0 Sessions</h6>
+                                <span>Completed today</span>
+                            </div>
+                        </div>
+
+                        <div class="focus-stat">
+                            <div class="focus-stat-icon focus-mint">
+                                <i class="bi bi-clock"></i>
+                            </div>
+
+                            <div>
+                                <h6 id="todayFocusMinutes">0 Minutes</h6>
+                                <span>Total focus time</span>
+                            </div>
+                        </div>
+
+                        <div class="daily-focus-progress">
+                            <div class="daily-focus-heading">
+                                <span>Daily Goal</span>
+                                <strong id="dailyFocusText">0 / 180 min</strong>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" id="dailyFocusBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT SESSIONS -->
+            <section class="recent-timer-sessions">
+
+                <div class="timer-section-heading">
+                    <div>
+                        <h4>Recent Focus Sessions</h4>
+                        <p>Every completed focus session is saved to your progress.</p>
+                    </div>
+
+                    <span class="recent-session-date">
+                        <i class="bi bi-calendar3"></i>
+                        Latest sessions
+                    </span>
+                </div>
+
+
+                <div class="recent-sessions-list" id="recentSessionsList"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            Made with ❤️ for better learning | ExamWise © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ExamWise JavaScript -->
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script src="js/timer.js"></script>
+
+</body>
+</html>

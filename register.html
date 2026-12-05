@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ExamWise</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Navbar -->
+    <nav class="navbar auth-navbar py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">
+                Exam<span class="brand-highlight">Wise.</span>
+            </a>
+
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- Register Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+
+                <div class="auth-icon">✨</div>
+
+                <h2 class="auth-title">Create Your Account</h2>
+                <p class="auth-subtitle">
+                    Start your journey towards better exam preparation!
+                </p>
+
+                <form id="registerForm" novalidate>
+
+                    <!-- Full Name -->
+                    <div class="mb-3">
+                        <label for="fullname" class="form-label">
+                            Full Name
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control auth-input"
+                            id="fullname"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            maxlength="50"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="registerEmail" class="form-label">
+                            Email Address
+                        </label>
+                        <input
+                            type="email"
+                            class="form-control auth-input"
+                            id="registerEmail"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label for="registerPassword" class="form-label">
+                            Password
+                        </label>
+                        <input
+                            type="password"
+                            class="form-control auth-input"
+                            id="registerPassword"
+                            placeholder="At least 6 characters"
+                            autocomplete="new-password"
+                            required
+                            minlength="6"
+                        >
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">
+                            Confirm Password
+                        </label>
+                        <input
+                            type="password"
+                            class="form-control auth-input"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required
+                            minlength="6"
+                        >
+                    </div>
+
+                    <!-- Show password -->
+                    <div class="form-check mb-2">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="showRegisterPassword"
+                            data-show-password="registerPassword, confirmPassword"
+                        >
+                        <label class="form-check-label" for="showRegisterPassword">
+                            Show passwords
+                        </label>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="form-check mb-4">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="terms"
+                            required
+                        >
+                        <label class="form-check-label" for="terms">
+                            I understand that ExamWise is a student demo that stores my data only in this browser
+                        </label>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary-custom w-100">
+                        Create Account →
+                    </button>
+
+                </form>
+
+                <!-- Login Link -->
+                <p class="auth-footer">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ExamWise JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

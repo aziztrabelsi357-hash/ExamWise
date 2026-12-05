@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Exams | ExamWise</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/exams.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+
+    <!-- Applies the saved theme before the page is painted -->
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="appSidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">📚 Exam<span>Wise</span></a>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="exams.html" class="sidebar-link active" aria-current="page">
+                <i class="bi bi-journal-bookmark"></i>
+                <span>My Exams</span>
+            </a>
+
+            <a href="planner.html" class="sidebar-link">
+                <i class="bi bi-calendar-week"></i>
+                <span>Revision Planner</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link">
+                <i class="bi bi-patch-question"></i>
+                <span>Quizzes</span>
+            </a>
+
+            <a href="progress.html" class="sidebar-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="timer.html" class="sidebar-link">
+                <i class="bi bi-stopwatch"></i>
+                <span>Study Timer</span>
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav" aria-label="Preferences">
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="login.html" class="sidebar-link logout-link" data-logout>
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">💡</div>
+            <h6>Stay focused!</h6>
+            <p>Small steps every day lead to big results.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-title">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle
+                        aria-controls="appSidebar" aria-expanded="false" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <p class="topbar-date">ORGANIZE YOUR STUDIES</p>
+                    <h5>My Exams</h5>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="dropdown notification-dropdown">
+                    <button class="notification-icon" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="d-none" id="notificationDot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu" id="notificationMenu"></div>
+                </div>
+
+                <a href="settings.html" class="topbar-profile" title="Profile settings">
+                    <div class="user-avatar">?</div>
+
+                    <div class="user-info">
+                        <h6 class="user-name">Student</h6>
+                        <small>Student</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="exams-intro">
+
+            <div>
+                <span class="exams-badge">📚 EXAM MANAGEMENT</span>
+
+                <h1>Manage Your Exams</h1>
+
+                <p>
+                    Keep track of your exams, organize your subjects
+                    and stay prepared for every challenge.
+                </p>
+            </div>
+
+            <button class="btn add-exam-btn" data-bs-toggle="modal" data-bs-target="#examModal">
+                <i class="bi bi-plus-lg"></i>
+                Add New Exam
+            </button>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="exams-stats">
+
+            <div class="row g-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="exam-stat-card">
+                        <div class="exam-stat-icon icon-orange">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+                        <p>Total Exams</p>
+                        <h3 id="totalExams">0</h3>
+                        <small>Registered subjects</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="exam-stat-card">
+                        <div class="exam-stat-icon icon-yellow">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+                        <p>Upcoming Exams</p>
+                        <h3 id="upcomingExams">0</h3>
+                        <small>Still waiting for you</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="exam-stat-card">
+                        <div class="exam-stat-icon icon-mint">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <p>Completed Exams</p>
+                        <h3 id="completedExams">0</h3>
+                        <small>Already finished</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="exam-stat-card">
+                        <div class="exam-stat-icon icon-blue">
+                            <i class="bi bi-calendar2-week"></i>
+                        </div>
+                        <p>Next Exam</p>
+                        <h3 class="next-exam-number" id="nextExamDays">—</h3>
+                        <small>Days remaining</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXAM LIST -->
+        <section class="exams-container">
+
+            <!-- SEARCH AND FILTER -->
+            <div class="exams-toolbar">
+
+                <div class="exams-toolbar-title">
+                    <h5>All Your Exams</h5>
+                    <p>Manage and organize your upcoming exams.</p>
+                </div>
+
+                <div class="exams-filters">
+
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input
+                            type="text"
+                            id="examSearch"
+                            placeholder="Search by subject..."
+                            aria-label="Search exams"
+                        >
+                    </div>
+
+                    <select id="difficultyFilter" class="form-select difficulty-filter" aria-label="Filter by difficulty">
+                        <option value="all">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXAMS TABLE -->
+            <div class="table-responsive exams-table-wrapper">
+
+                <table class="table exams-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>SUBJECT</th>
+                            <th>EXAM DATE</th>
+                            <th>DIFFICULTY</th>
+                            <th>COUNTDOWN</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="examTableBody"></tbody>
+
+                </table>
+
+                <div id="emptyState" class="empty-state d-none">
+                    <div>📚</div>
+                    <h5>No exams found</h5>
+                    <p>Try another search or add a new exam.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT EXAM MODAL -->
+        <div class="modal fade" id="examModal" tabindex="-1" aria-labelledby="examModalLabel" aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content exam-modal">
+
+                    <div class="modal-header">
+                        <div>
+                            <h5 class="modal-title" id="examModalLabel">Add New Exam 📚</h5>
+                            <p>Fill in the details of your exam.</p>
+                        </div>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+
+                    <div class="modal-body">
+
+                        <form id="examForm">
+
+                            <input type="hidden" id="examId">
+
+                            <!-- Subject -->
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject Name</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="subject"
+                                    placeholder="e.g. Database Systems"
+                                    maxlength="60"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Date -->
+                            <div class="mb-3">
+                                <label for="examDate" class="form-label">Exam Date</label>
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="examDate"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Difficulty -->
+                            <div class="mb-3">
+                                <label for="difficulty" class="form-label">Difficulty Level</label>
+                                <select class="form-select" id="difficulty" required>
+                                    <option value="">Select difficulty</option>
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                            </div>
+
+                            <!-- Color -->
+                            <div class="mb-3">
+                                <label for="examColor" class="form-label">Exam Color</label>
+                                <select class="form-select" id="examColor">
+                                    <option value="#FF965E">Orange</option>
+                                    <option value="#8FAFF5">Blue</option>
+                                    <option value="#8BD0B0">Mint</option>
+                                    <option value="#F2CE70">Yellow</option>
+                                    <option value="#DCD4FF">Lavender</option>
+                                </select>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="mb-3">
+                                <label for="examNotes" class="form-label">Notes (Optional)</label>
+                                <textarea
+                                    class="form-control"
+                                    id="examNotes"
+                                    rows="3"
+                                    placeholder="Add some notes about this exam..."
+                                ></textarea>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn cancel-btn" data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+
+                                <button type="submit" class="btn save-exam-btn" id="saveExamBtn">
+                                    <i class="bi bi-check-lg"></i>
+                                    Save Exam
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            Made with ❤️ for better learning | ExamWise © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- ExamWise JavaScript -->
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script src="js/exams.js"></script>
+
+</body>
+
+</html>

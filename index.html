@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExamWise | Study Smarter</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Our Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar navbar-expand-lg bg-white py-3">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold fs-3" href="index.html">
+                Exam<span class="brand-highlight">Wise.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <a href="login.html" class="btn btn-outline-primary-custom" data-auth-guest>
+                        Login
+                    </a>
+
+                    <a href="register.html" class="btn btn-primary-custom" data-auth-guest>
+                        Get Started
+                    </a>
+
+                    <a href="dashboard.html" class="btn btn-primary-custom d-none" data-auth-user>
+                        Open My Dashboard →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero-section" id="home">
+
+        <div class="container">
+            <div class="row align-items-center min-vh-75">
+
+                <div class="col-lg-6 hero-content">
+
+                    <span class="hero-badge">
+                        ✨ Your smarter study companion
+                    </span>
+
+                    <h1 class="hero-title mt-4">
+                        Study smarter.<br>
+                        <span>Ace your exams.</span>
+                    </h1>
+
+                    <p class="hero-description mt-3">
+                        Take control of your revision with personalized
+                        study plans, interactive quizzes and progress
+                        tracking. Your academic success starts here!
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+
+                        <a href="register.html"
+                           class="btn btn-primary-custom btn-lg">
+                            Start Learning →
+                        </a>
+
+                        <a href="#features"
+                           class="btn btn-light btn-lg hero-secondary-btn">
+                            Explore Features
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust mt-4">
+                        📚 Plan your revisions &nbsp; • &nbsp;
+                        🎯 Reach your goals
+                    </div>
+
+                </div>
+
+
+                <!-- Hero Illustration -->
+                <div class="col-lg-6 mt-5 mt-lg-0">
+
+                    <div class="hero-visual">
+
+                        <div class="floating-card card-one">
+                            <span>📅</span>
+                            <div>
+                                <strong>Study Plan</strong>
+                                <small>Stay organized</small>
+                            </div>
+                        </div>
+
+                        <div class="study-illustration">
+                            <div class="illustration-circle">
+                                📚
+                            </div>
+
+                            <h3>Ready to succeed?</h3>
+                            <p>Your journey starts today!</p>
+
+                            <div class="progress mt-3">
+                                <div class="progress-bar"
+                                     role="progressbar"
+                                     style="width: 75%"
+                                     aria-valuenow="75"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+
+                            <small class="d-block mt-2">
+                                Your goals are within reach!
+                            </small>
+                        </div>
+
+                        <div class="floating-card card-two">
+                            <span>🏆</span>
+                            <div>
+                                <strong>Keep Going!</strong>
+                                <small>Every session counts</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ========== FEATURES SECTION ========== -->
+    <section class="features-section py-5" id="features">
+
+        <div class="container">
+
+            <div class="text-center section-heading mb-5">
+
+                <span class="section-label">WHAT WE OFFER</span>
+
+                <h2 class="mt-2">
+                    Everything you need to <span>succeed</span>
+                </h2>
+
+                <p class="mt-3">
+                    Simple tools to organize your studies and make
+                    every revision session count.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- Feature 1 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="feature-card h-100">
+                        <div class="feature-icon purple-icon">📅</div>
+
+                        <h4>Smart Revision Planner</h4>
+
+                        <p>
+                            Generate personalized revision schedules
+                            based on your exams, subjects and available time.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 2 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="feature-card h-100">
+                        <div class="feature-icon coral-icon">📝</div>
+
+                        <h4>Interactive Quizzes</h4>
+
+                        <p>
+                            Test your knowledge with interactive quizzes,
+                            automatic corrections and explanations.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 3 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="feature-card h-100">
+                        <div class="feature-icon yellow-icon">📊</div>
+
+                        <h4>Progress Tracking</h4>
+
+                        <p>
+                            Follow your study hours, completed sessions
+                            and quiz results to measure your improvement.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 4 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="feature-card h-100">
+                        <div class="feature-icon mint-icon">⏱️</div>
+
+                        <h4>Pomodoro Timer</h4>
+
+                        <p>
+                            Improve your concentration with focused
+                            study sessions and scheduled breaks.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 5 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="feature-card h-100">
+                        <div class="feature-icon blue-icon">🎯</div>
+
+                        <h4>Exam Management</h4>
+
+                        <p>
+                            Organize your subjects, manage exam dates
+                            and keep track of upcoming deadlines.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 6 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="feature-card h-100">
+                        <div class="feature-icon purple-icon">🚀</div>
+
+                        <h4>Reach Your Goals</h4>
+
+                        <p>
+                            Build consistent study habits and stay
+                            motivated throughout your academic journey.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="about-section py-5" id="about">
+
+        <div class="container text-center">
+
+            <span class="section-label">WHY EXAMWISE?</span>
+
+            <h2 class="mt-2">
+                Your success begins with a <span>good plan.</span>
+            </h2>
+
+            <p class="about-description mx-auto mt-3">
+                ExamWise helps students manage their academic workload,
+                prepare effectively for exams and understand their
+                learning progress — all in one place.
+            </p>
+
+            <a href="register.html"
+               class="btn btn-primary-custom btn-lg mt-3">
+                Create Your Free Account →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer py-4">
+
+        <div class="container">
+
+            <div class="row align-items-center text-center text-md-start">
+
+                <div class="col-md-6">
+                    <a class="footer-brand fw-bold fs-4" href="index.html">
+                        Exam<span>Wise.</span>
+                    </a>
+                    <p class="mb-0 mt-2">
+                        Plan smarter. Revise better. Ace your exams.
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <p class="mb-0">
+                        © 2026 ExamWise. All rights reserved.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap 5 JavaScript -->
+     
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ExamWise JavaScript (adapts the buttons for logged-in users) -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

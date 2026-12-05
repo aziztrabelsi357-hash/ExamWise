@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ExamWise</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+
+    <!-- Applies the saved theme before the page is painted -->
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="appSidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">📚 Exam<span>Wise</span></a>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link active" aria-current="page">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="exams.html" class="sidebar-link">
+                <i class="bi bi-journal-bookmark"></i>
+                <span>My Exams</span>
+            </a>
+
+            <a href="planner.html" class="sidebar-link">
+                <i class="bi bi-calendar-week"></i>
+                <span>Revision Planner</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link">
+                <i class="bi bi-patch-question"></i>
+                <span>Quizzes</span>
+            </a>
+
+            <a href="progress.html" class="sidebar-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="timer.html" class="sidebar-link">
+                <i class="bi bi-stopwatch"></i>
+                <span>Study Timer</span>
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav" aria-label="Preferences">
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="login.html" class="sidebar-link logout-link" data-logout>
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">💡</div>
+            <h6>Stay focused!</h6>
+            <p>Small steps every day lead to big results.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-title">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle
+                        aria-controls="appSidebar" aria-expanded="false" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <p class="topbar-date">YOUR STUDY SPACE</p>
+                    <h5>Dashboard</h5>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="dropdown notification-dropdown">
+                    <button class="notification-icon" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="d-none" id="notificationDot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu" id="notificationMenu"></div>
+                </div>
+
+                <a href="settings.html" class="topbar-profile" title="Profile settings">
+                    <div class="user-avatar">?</div>
+
+                    <div class="user-info">
+                        <h6 class="user-name">Student</h6>
+                        <small>Student</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+                <span class="welcome-badge" id="dashDate">✨ YOUR PRODUCTIVITY HUB</span>
+
+                <h1 id="dashGreeting">Welcome back! 👋</h1>
+
+                <p id="dashMotivation">
+                    Ready to make today count? Let's stay focused
+                    and achieve your study goals.
+                </p>
+
+                <div class="welcome-actions">
+                    <a href="planner.html" class="btn welcome-btn">
+                        View My Study Plan
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="timer.html" class="btn welcome-btn-light">
+                        <i class="bi bi-play-circle"></i>
+                        Start focusing
+                    </a>
+                </div>
+            </div>
+
+            <div class="welcome-illustration">
+                <div class="illustration-circle" id="nextExamBubble">
+                    📚
+                </div>
+                <span class="floating-star star-one">✦</span>
+                <span class="floating-star star-two">✧</span>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="row g-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card stat-orange">
+                        <div class="stat-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+                        <p>Upcoming Exams</p>
+                        <h3 id="statUpcomingExams">0</h3>
+                        <small id="statNextExam">No exam scheduled</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card stat-yellow">
+                        <div class="stat-icon">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+                        <p>Planned Sessions</p>
+                        <h3 id="statPlannedSessions">0</h3>
+                        <small id="statPendingSessions">Revision sessions in your planner</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card stat-mint">
+                        <div class="stat-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <p>Completed Sessions</p>
+                        <h3 id="statCompletedSessions">0</h3>
+                        <small id="statCompletionRate">Revision sessions completed</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <p>Study Hours</p>
+                        <h3 id="statStudyHours">0h</h3>
+                        <small id="statWeekHours">Total time spent studying</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT GRID -->
+        <section class="dashboard-grid">
+
+            <div class="row g-4">
+
+                <!-- UPCOMING EXAMS -->
+                <div class="col-12 col-lg-7">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h5>Upcoming Exams 📅</h5>
+                                <p>Keep an eye on your next exams.</p>
+                            </div>
+
+                            <a href="exams.html">View all</a>
+                        </div>
+
+                        <div id="dashUpcomingExams">
+                            <p class="mb-0">Loading exams...</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WEEKLY PROGRESS -->
+                <div class="col-12 col-lg-5">
+
+                    <div class="dashboard-card today-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h5>This Week's Progress 🎯</h5>
+                                <p id="weekRangeLabel">Your revision this week.</p>
+                            </div>
+                        </div>
+
+                        <div class="progress-circle" id="weekProgressCircle"
+                             role="img" aria-label="Weekly revision progress">
+                            <div class="progress-circle-inner">
+                                <h3 id="weekProgressPercent">0%</h3>
+                                <small>Sessions done</small>
+                            </div>
+                        </div>
+
+                        <div class="progress-info">
+                            <div>
+                                <span>Completed sessions</span>
+                                <strong id="weekSessionsText">0 / 0</strong>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" id="weekSessionsBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-info mt-3">
+                            <div>
+                                <span>Study time this week</span>
+                                <strong id="weekStudyText">0m / 0h</strong>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-mint" id="weekStudyBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <p class="progress-message" id="weekProgressMessage"></p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TODAY'S REVISION PLAN -->
+                <div class="col-12 col-lg-7">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h5>Today's Revision Plan 📖</h5>
+                                <p id="todayPlanLabel">Your planned study sessions.</p>
+                            </div>
+
+                            <a href="planner.html">See planner</a>
+                        </div>
+
+                        <div id="dashTodaySessions">
+                            <p class="mb-0">Loading sessions...</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="col-12 col-lg-5">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h5>Quick Actions ⚡</h5>
+                                <p>What would you like to do?</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+
+                            <a href="exams.html?new=1" class="quick-action">
+                                <span class="quick-icon quick-orange">
+                                    <i class="bi bi-plus-circle"></i>
+                                </span>
+                                <span>Add New Exam</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+
+                            <a href="planner.html?generate=1" class="quick-action">
+                                <span class="quick-icon quick-blue">
+                                    <i class="bi bi-magic"></i>
+                                </span>
+                                <span>Generate Study Plan</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+
+                            <a href="quiz.html" class="quick-action">
+                                <span class="quick-icon quick-yellow">
+                                    <i class="bi bi-patch-question"></i>
+                                </span>
+                                <span>Take a Quiz</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+
+                            <a href="timer.html" class="quick-action">
+                                <span class="quick-icon quick-mint">
+                                    <i class="bi bi-stopwatch"></i>
+                                </span>
+                                <span>Start Study Timer</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+
+                        </div>
+
+                        <div class="last-quiz" id="dashLastQuiz"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            Made with ❤️ for better learning | ExamWise © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<!-- ExamWise JavaScript -->
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

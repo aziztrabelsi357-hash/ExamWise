@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes | ExamWise</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+
+    <!-- Applies the saved theme before the page is painted -->
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="appSidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">📚 Exam<span>Wise</span></a>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="exams.html" class="sidebar-link">
+                <i class="bi bi-journal-bookmark"></i>
+                <span>My Exams</span>
+            </a>
+
+            <a href="planner.html" class="sidebar-link">
+                <i class="bi bi-calendar-week"></i>
+                <span>Revision Planner</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link active" aria-current="page">
+                <i class="bi bi-patch-question"></i>
+                <span>Quizzes</span>
+            </a>
+
+            <a href="progress.html" class="sidebar-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="timer.html" class="sidebar-link">
+                <i class="bi bi-stopwatch"></i>
+                <span>Study Timer</span>
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav" aria-label="Preferences">
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="login.html" class="sidebar-link logout-link" data-logout>
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">💡</div>
+            <h6>Stay focused!</h6>
+            <p>Small steps every day lead to big results.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-title">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle
+                        aria-controls="appSidebar" aria-expanded="false" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <p class="topbar-date">TEST YOUR KNOWLEDGE</p>
+                    <h5>Quizzes</h5>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="dropdown notification-dropdown">
+                    <button class="notification-icon" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="d-none" id="notificationDot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu" id="notificationMenu"></div>
+                </div>
+
+                <a href="settings.html" class="topbar-profile" title="Profile settings">
+                    <div class="user-avatar">?</div>
+
+                    <div class="user-info">
+                        <h6 class="user-name">Student</h6>
+                        <small>Student</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- =============== LIBRARY VIEW =============== -->
+            <div id="quizLibraryView">
+
+                <!-- INTRO -->
+                <section class="quiz-intro">
+
+                    <div class="quiz-intro-content">
+
+                        <span class="quiz-badge">
+                            <i class="bi bi-stars"></i>
+                            Learning Center
+                        </span>
+
+                        <h1>Challenge Your Knowledge! 🎯</h1>
+
+                        <p>
+                            Practice, test yourself, and discover how much
+                            you have learned. Choose a subject and start a quiz!
+                        </p>
+
+                    </div>
+
+                    <div class="quiz-intro-illustration">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+                <section class="quiz-stats">
+
+                    <div class="row g-3">
+
+                        <div class="col-6 col-xl-3">
+                            <div class="quiz-stat-card">
+                                <div class="quiz-stat-icon quiz-orange">
+                                    <i class="bi bi-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <h3 id="statQuizCount">0</h3>
+                                    <p>Available Quizzes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <div class="quiz-stat-card">
+                                <div class="quiz-stat-icon quiz-mint">
+                                    <i class="bi bi-check2-all"></i>
+                                </div>
+                                <div>
+                                    <h3 id="statAttempts">0</h3>
+                                    <p>Quizzes Completed</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <div class="quiz-stat-card">
+                                <div class="quiz-stat-icon quiz-yellow">
+                                    <i class="bi bi-question-circle"></i>
+                                </div>
+                                <div>
+                                    <h3 id="statQuestionCount">0</h3>
+                                    <p>Total Questions</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <div class="quiz-stat-card">
+                                <div class="quiz-stat-icon quiz-blue">
+                                    <i class="bi bi-trophy"></i>
+                                </div>
+                                <div>
+                                    <h3 id="statAverage">—</h3>
+                                    <p>Average Score</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUIZ LIBRARY -->
+                <section class="quiz-library">
+
+                    <div class="quiz-section-heading">
+                        <div>
+                            <h2>Explore Quizzes</h2>
+                            <p>Four subjects, two quizzes each. Choose one to begin.</p>
+                        </div>
+                    </div>
+
+                    <!-- SUBJECT FILTERS -->
+                    <div class="quiz-filters" role="group" aria-label="Filter quizzes by subject">
+                        <button type="button" class="quiz-filter active" data-filter="all" aria-pressed="true">All Subjects</button>
+                        <button type="button" class="quiz-filter" data-filter="mathematics" aria-pressed="false">Mathematics</button>
+                        <button type="button" class="quiz-filter" data-filter="web" aria-pressed="false">Web Development</button>
+                        <button type="button" class="quiz-filter" data-filter="algorithm" aria-pressed="false">Algorithm</button>
+                        <button type="button" class="quiz-filter" data-filter="architecture" aria-pressed="false">Computer Architecture</button>
+                    </div>
+
+                    <!-- QUIZ CARDS (generated from js/questionBank.js) -->
+                    <div class="row g-4 quiz-grid" id="quizGrid"></div>
+
+                </section>
+
+
+                <!-- HISTORY -->
+                <section class="quiz-library quiz-history">
+
+                    <div class="quiz-section-heading">
+                        <div>
+                            <h2>Recent Attempts</h2>
+                            <p>Review your previous quiz results.</p>
+                        </div>
+                    </div>
+
+                    <div id="quizHistoryList"></div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =============== QUIZ PLAYER =============== -->
+            <section class="quiz-player d-none" id="quizPlayer" aria-live="polite">
+
+                <div class="player-header">
+
+                    <button type="button" class="player-quit" id="quitQuizBtn">
+                        <i class="bi bi-x-lg"></i>
+                        <span>Quit</span>
+                    </button>
+
+                    <div class="player-title">
+                        <span class="quiz-subject" id="playerSubject">Subject</span>
+                        <h2 id="playerTitle">Quiz</h2>
+                    </div>
+
+                    <div class="player-timer" id="playerTimer" title="Time remaining">
+                        <i class="bi bi-stopwatch"></i>
+                        <span id="playerTimeLeft">10:00</span>
+                    </div>
+
+                </div>
+
+                <div class="player-progress">
+                    <div class="player-progress-text">
+                        <span id="playerQuestionCount">Question 1 of 10</span>
+                        <span id="playerAnsweredCount">0 answered</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="Quiz progress">
+                        <div class="progress-bar" id="playerProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <span class="question-label" id="questionLabel">QUESTION 1</span>
+                    <h3 id="questionText">Question</h3>
+                    <div class="question-options" id="questionOptions" role="radiogroup" aria-labelledby="questionText"></div>
+                    <p class="question-hint"><i class="bi bi-keyboard"></i> Tip: press 1–4 to answer and ← → to move between questions.</p>
+                </div>
+
+                <div class="question-navigator" id="questionNavigator" aria-label="Jump to a question"></div>
+
+                <div class="player-controls">
+                    <button type="button" class="player-btn-light" id="prevQuestionBtn">
+                        <i class="bi bi-arrow-left"></i> Previous
+                    </button>
+
+                    <button type="button" class="player-btn-primary" id="nextQuestionBtn">
+                        Next <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <button type="button" class="player-btn-submit" id="submitQuizBtn">
+                        <i class="bi bi-send-check"></i> Submit Quiz
+                    </button>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- QUIZ INSTRUCTIONS MODAL -->
+        <div class="modal fade" id="quizIntroModal" tabindex="-1" aria-labelledby="quizIntroTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content quiz-intro-modal">
+
+                    <div class="modal-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="quiz-subject-icon" id="quizIntroIcon"><i class="bi bi-patch-question"></i></div>
+                            <div>
+                                <span class="quiz-subject mb-1" id="quizIntroSubject">Subject</span>
+                                <h5 class="modal-title" id="quizIntroTitle">Quiz</h5>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p id="quizIntroDescription"></p>
+
+                        <div class="quiz-intro-facts">
+                            <div><i class="bi bi-question-circle"></i><strong id="quizIntroQuestions">10</strong><span>Questions</span></div>
+                            <div><i class="bi bi-clock"></i><strong id="quizIntroTime">10 min</strong><span>Time limit</span></div>
+                            <div><i class="bi bi-bar-chart"></i><strong id="quizIntroDifficulty">Easy</strong><span>Difficulty</span></div>
+                        </div>
+
+                        <h6 class="quiz-rules-title">Before you start</h6>
+                        <ul class="quiz-rules">
+                            <li>Each question has four options and only one correct answer.</li>
+                            <li>You can move between questions and change your answers before submitting.</li>
+                            <li>When the timer reaches zero, the quiz is submitted automatically.</li>
+                            <li>Your score and a detailed review are saved to your progress.</li>
+                        </ul>
+
+                        <p class="quiz-best" id="quizIntroBest"></p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn ew-btn-light" data-bs-dismiss="modal">Not now</button>
+                        <button type="button" class="btn ew-btn-primary" id="startQuizBtn">
+                            <i class="bi bi-play-fill"></i> Start Quiz
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <footer class="dashboard-footer">
+            Made with ❤️ for better learning | ExamWise © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ExamWise JavaScript -->
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script src="js/questionBank.js"></script>
+<script src="js/quiz.js"></script>
+
+</body>
+</html>

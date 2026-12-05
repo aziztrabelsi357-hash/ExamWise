@@ -1,0 +1,451 @@
+/* =========================================
+   EXAMWISE - DARK THEME
+   Activated with <html data-theme="dark">
+   (set by js/theme.js and the Settings page).
+   Loaded last so it overrides page styles.
+   The warm orange identity is kept; only
+   surfaces, borders and text are adapted.
+========================================= */
+
+html[data-theme="dark"] {
+    --ew-bg: #1C1816;
+    --ew-surface: #26211E;
+    --ew-surface-2: #2F2925;
+    --ew-surface-3: #3A322D;
+    --ew-border: #3D3430;
+    --ew-text: #F4ECE6;
+    --ew-text-2: #B9ACA3;
+    --ew-text-3: #8F837B;
+
+    --background: var(--ew-bg);
+    --white: var(--ew-surface);
+    --text: var(--ew-text);
+    --text-secondary: var(--ew-text-2);
+    --border: var(--ew-border);
+    --ew-surface-solid: #26211E;
+
+    color-scheme: dark;
+}
+
+
+/* ---------- Base ---------- */
+
+html[data-theme="dark"] body {
+    background-color: var(--ew-bg);
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] strong {
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] small,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .form-text {
+    color: var(--ew-text-2);
+}
+
+
+/* ---------- Surfaces (cards, panels) ---------- */
+
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .planner-stat-card,
+html[data-theme="dark"] .weekly-planner,
+html[data-theme="dark"] .planner-card,
+html[data-theme="dark"] .exam-stat-card,
+html[data-theme="dark"] .exams-container,
+html[data-theme="dark"] .quiz-stat-card,
+html[data-theme="dark"] .quiz-library,
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .result-stat-card,
+html[data-theme="dark"] .result-info-card,
+html[data-theme="dark"] .answer-card,
+html[data-theme="dark"] .overall-progress-card,
+html[data-theme="dark"] .progress-stat-card,
+html[data-theme="dark"] .weekly-activity-card,
+html[data-theme="dark"] .subject-progress-card,
+html[data-theme="dark"] .achievements-card,
+html[data-theme="dark"] .timer-card,
+html[data-theme="dark"] .pomodoro-guide-card,
+html[data-theme="dark"] .today-focus-card,
+html[data-theme="dark"] .recent-timer-sessions,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .settings-navigation,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .ew-toast,
+html[data-theme="dark"] #answerReviewList .ew-empty {
+    background-color: var(--ew-surface);
+    border-color: var(--ew-border);
+    color: var(--ew-text);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .day-column,
+html[data-theme="dark"] .achievement-item,
+html[data-theme="dark"] .question-option,
+html[data-theme="dark"] .answer-option,
+html[data-theme="dark"] .profile-preview,
+html[data-theme="dark"] .history-item,
+html[data-theme="dark"] .recent-session-item,
+html[data-theme="dark"] .last-quiz-link,
+html[data-theme="dark"] .quiz-intro-facts div,
+html[data-theme="dark"] .plan-summary-chip,
+html[data-theme="dark"] .plan-summary-empty,
+html[data-theme="dark"] .data-summary span,
+html[data-theme="dark"] .exam-day-marker,
+html[data-theme="dark"] .notification-item:hover {
+    background-color: var(--ew-surface-2);
+    border-color: var(--ew-border);
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] .today-column {
+    background-color: #33271F;
+    border-color: #7A4A2E;
+}
+
+html[data-theme="dark"] .past-column {
+    background-color: #221D1A;
+}
+
+html[data-theme="dark"] .achievement-item.is-unlocked {
+    background-color: var(--ew-surface-2);
+    border-color: #7A4A2E;
+}
+
+
+/* ---------- Hero / intro banners ---------- */
+
+html[data-theme="dark"] .welcome-section,
+html[data-theme="dark"] .quiz-intro,
+html[data-theme="dark"] .result-hero,
+html[data-theme="dark"] .progress-intro,
+html[data-theme="dark"] .progress-motivation,
+html[data-theme="dark"] .timer-intro,
+html[data-theme="dark"] .settings-intro,
+html[data-theme="dark"] .exams-intro {
+    background: linear-gradient(120deg, #3A2A20, #2B2320);
+    border-color: var(--ew-border);
+}
+
+html[data-theme="dark"] .welcome-content p {
+    color: var(--ew-text-2);
+}
+
+html[data-theme="dark"] .illustration-circle,
+html[data-theme="dark"] .result-score,
+html[data-theme="dark"] .welcome-badge,
+html[data-theme="dark"] .result-message,
+html[data-theme="dark"] .welcome-btn-light {
+    background-color: var(--ew-surface);
+    border-color: var(--ew-border);
+}
+
+
+/* ---------- Layout chrome ---------- */
+
+html[data-theme="dark"] .sidebar {
+    border-right-color: var(--ew-border);
+}
+
+html[data-theme="dark"] .sidebar-brand span {
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] .sidebar-link {
+    color: var(--ew-text-2);
+}
+
+html[data-theme="dark"] .sidebar-link:hover,
+html[data-theme="dark"] .sidebar-link.active {
+    background-color: #3A2A20;
+    color: #FFB58A;
+}
+
+html[data-theme="dark"] .sidebar-bottom {
+    background-color: var(--ew-surface-2);
+}
+
+html[data-theme="dark"] .notification-icon,
+html[data-theme="dark"] .sidebar-toggle {
+    background-color: var(--ew-surface);
+    border-color: var(--ew-border);
+    color: var(--ew-text-2);
+}
+
+html[data-theme="dark"] .topbar-profile:hover {
+    background-color: var(--ew-surface-2);
+}
+
+html[data-theme="dark"] .user-avatar {
+    background-color: #4A3324;
+    color: #FFB58A;
+}
+
+html[data-theme="dark"] .notification-item {
+    color: var(--ew-text-2);
+}
+
+html[data-theme="dark"] .sidebar-backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+
+/* ---------- Forms ---------- */
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .settings-input,
+html[data-theme="dark"] .search-box input,
+html[data-theme="dark"] .difficulty-filter,
+html[data-theme="dark"] .auth-input {
+    background-color: var(--ew-surface-2);
+    border-color: var(--ew-border);
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] .form-control::placeholder,
+html[data-theme="dark"] .search-box input::placeholder {
+    color: var(--ew-text-3);
+}
+
+html[data-theme="dark"] .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23B9ACA3' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+html[data-theme="dark"] .form-select:disabled,
+html[data-theme="dark"] .timer-subject .form-select:disabled {
+    background-color: var(--ew-surface-3);
+    color: var(--ew-text-3);
+}
+
+html[data-theme="dark"] .form-check-input:not(:checked) {
+    background-color: var(--ew-surface-3);
+    border-color: #5A4E47;
+}
+
+html[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(1) brightness(1.6);
+}
+
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-footer,
+html[data-theme="dark"] .planner-modal .modal-footer {
+    border-color: var(--ew-border);
+}
+
+
+/* ---------- Buttons ---------- */
+
+html[data-theme="dark"] .week-arrow,
+html[data-theme="dark"] .today-btn,
+html[data-theme="dark"] .quiz-filter,
+html[data-theme="dark"] .review-filter,
+html[data-theme="dark"] .navigator-dot,
+html[data-theme="dark"] .player-quit,
+html[data-theme="dark"] .player-btn-light,
+html[data-theme="dark"] .player-btn-submit,
+html[data-theme="dark"] .session-icon-btn,
+html[data-theme="dark"] .result-secondary-btn,
+html[data-theme="dark"] .settings-nav-link,
+html[data-theme="dark"] .option-letter {
+    background-color: var(--ew-surface-2);
+    border-color: var(--ew-border);
+    color: var(--ew-text-2);
+}
+
+html[data-theme="dark"] .quiz-filter.active,
+html[data-theme="dark"] .quiz-filter:hover,
+html[data-theme="dark"] .review-filter.active,
+html[data-theme="dark"] .review-filter:hover,
+html[data-theme="dark"] .navigator-dot.current,
+html[data-theme="dark"] .question-option.selected .option-letter {
+    background-color: #FF965E;
+    border-color: #FF965E;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .navigator-dot.answered {
+    background-color: #4A3324;
+    border-color: #7A4A2E;
+    color: #FFB58A;
+}
+
+html[data-theme="dark"] .question-option.selected {
+    background-color: #3A2A20;
+    border-color: #FF965E;
+}
+
+html[data-theme="dark"] .settings-nav-link.active,
+html[data-theme="dark"] .settings-nav-link:hover,
+html[data-theme="dark"] .week-arrow:hover,
+html[data-theme="dark"] .today-btn:hover,
+html[data-theme="dark"] .player-btn-light:hover:not(:disabled) {
+    background-color: #3A2A20;
+    color: #FFB58A;
+}
+
+html[data-theme="dark"] .ew-btn-light,
+html[data-theme="dark"] .planner-cancel-btn,
+html[data-theme="dark"] .cancel-btn,
+html[data-theme="dark"] .timer-reset-btn {
+    background-color: var(--ew-surface-3);
+    border-color: var(--ew-surface-3);
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] .timer-pause-btn {
+    background-color: #4A3324;
+    color: #FFB58A;
+}
+
+
+/* ---------- Tables ---------- */
+
+html[data-theme="dark"] .exams-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ew-text);
+    --bs-table-hover-bg: var(--ew-surface-2);
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] .exams-table thead th,
+html[data-theme="dark"] .exams-table tbody td {
+    border-color: var(--ew-border);
+    color: var(--ew-text-2);
+    background-color: transparent;
+}
+
+html[data-theme="dark"] .exams-table tbody tr:hover td {
+    background-color: var(--ew-surface-2);
+}
+
+
+/* ---------- Circles with white centres ---------- */
+
+html[data-theme="dark"] .progress-circle::before,
+html[data-theme="dark"] .timer-circle::before,
+html[data-theme="dark"] .overall-circle-inner {
+    background-color: var(--ew-surface);
+}
+
+
+/* ---------- Soft highlight boxes ---------- */
+
+html[data-theme="dark"] .goal-message,
+html[data-theme="dark"] .answer-explanation,
+html[data-theme="dark"] .quiz-best,
+html[data-theme="dark"] .guide-tip {
+    background-color: #3A301F;
+    color: #E8C98A;
+}
+
+html[data-theme="dark"] .plan-note {
+    background-color: #252B38;
+    color: #AFC0E6;
+}
+
+html[data-theme="dark"] .data-warning {
+    background-color: #3A2422;
+}
+
+html[data-theme="dark"] .selected-correct {
+    background-color: #1F3A2E;
+    border-color: #2F6B50;
+    color: #8FDDB8;
+}
+
+html[data-theme="dark"] .selected-wrong {
+    background-color: #3E2424;
+    border-color: #7A3A36;
+    color: #F4A59F;
+}
+
+
+/* ---------- Progress tracks ---------- */
+
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .overall-progress-bar,
+html[data-theme="dark"] .subject-progress-track,
+html[data-theme="dark"] .achievement-progress,
+html[data-theme="dark"] .session-dot,
+html[data-theme="dark"] .player-progress .progress,
+html[data-theme="dark"] .goal-progress .progress {
+    background-color: var(--ew-surface-3);
+}
+
+html[data-theme="dark"] .session-dot.active {
+    background-color: #FF965E;
+}
+
+html[data-theme="dark"] .chart-bar-wrapper {
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 38px,
+        var(--ew-border) 39px,
+        transparent 40px
+    );
+}
+
+html[data-theme="dark"] .activity-chart {
+    border-color: var(--ew-border);
+}
+
+html[data-theme="dark"] .chart-bar em {
+    color: var(--ew-text-2);
+}
+
+
+/* ---------- Dividers ---------- */
+
+html[data-theme="dark"] .exam-item,
+html[data-theme="dark"] .task-item,
+html[data-theme="dark"] .quick-action,
+html[data-theme="dark"] .session-list-item,
+html[data-theme="dark"] .notification-setting,
+html[data-theme="dark"] .day-header,
+html[data-theme="dark"] .quiz-card-info,
+html[data-theme="dark"] .planner-modal .modal-header,
+html[data-theme="dark"] .quiz-intro-modal .modal-header,
+html[data-theme="dark"] .quiz-intro-modal .modal-footer {
+    border-color: var(--ew-border);
+}
+
+html[data-theme="dark"] .quick-action {
+    color: var(--ew-text-2);
+}
+
+html[data-theme="dark"] .exam-difficulty-tag,
+html[data-theme="dark"] .unanswered-status,
+html[data-theme="dark"] .session-pending {
+    background-color: var(--ew-surface-3);
+    color: var(--ew-text-2);
+}
+
+
+/* ---------- Footer ---------- */
+
+html[data-theme="dark"] .dashboard-footer {
+    color: var(--ew-text-3);
+}
+
+/* Next-exam countdown bubble on the dashboard */
+html[data-theme="dark"] .illustration-circle.has-countdown span {
+    color: var(--ew-text);
+}
+
+html[data-theme="dark"] .illustration-circle.has-countdown small {
+    color: var(--ew-text-2);
+}
